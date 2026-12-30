@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #26322f;
+  --color-palm: #285951;
+  --color-palm-dark: #204940;
+  --color-gold: #c6ab7c;
+  --color-sand: #f4f1eb;
+  --color-muted: #5d6763;
+  --font-sans: Arial, Helvetica, system-ui, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { background: #fff; color: var(--color-ink); font-family: var(--font-sans); }
+a, button { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #927343; outline-offset: 4px; }
+::selection { background: #dcc9a9; color: #26322f; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@layer components {
+  .shell { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[.19em] text-palm; }
+  .heading { @apply font-bold tracking-[-.045em] text-3xl sm:text-4xl lg:text-5xl leading-[1.08]; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-bold transition-colors; }
+  .btn-primary { @apply bg-palm text-white hover:bg-palm-dark; }
+  .btn-outline { @apply border border-palm text-palm hover:bg-sand; }
+  .field { @apply mt-2 w-full rounded-md border border-stone-300 bg-white px-4 py-3 text-base placeholder:text-stone-500; }
+}
