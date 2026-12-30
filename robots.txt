@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://localespalmitas.flatlatte.com/sitemap.xml
