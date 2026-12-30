@@ -1,0 +1,10 @@
+import { MessageCircle, MapPin, Phone } from 'lucide-react';
+import PageHeading from '@/components/PageHeading';
+import Gallery from '@/components/Gallery';
+import Map from '@/components/Map';
+import { site, property, whatsapp } from '@/lib/site';
+export const metadata = { title: 'Local comercial en segundo piso', description:'Información de referencia: local comercial de 18 m² en Las Palmitas, Coatzacoalcos. Consulta disponibilidad y agenda visita.', alternates:{canonical:'/locales/detalle/'} };
+export default function Detail() {
+ const specs=[['Área',property.area],['Habitaciones',property.rooms],['Baños',property.baths],['Planta',property.floor],['Tipo','Local para oficina'],['Operación','Renta']];
+ return <><PageHeading title={property.title} description={site.address} parent={{href:'/locales/',title:'Locales'}}/><section className="shell grid gap-10 py-12 lg:grid-cols-[1.6fr_1fr]"><div><Gallery images={property.gallery}/><p className="mt-3 text-sm text-muted">Galería de referencia de los locales.</p><h2 className="mt-10 text-2xl font-bold tracking-tight">Ubicación</h2><p className="my-4 flex items-center gap-2 text-muted"><MapPin size={18}/>{site.address}</p><Map/></div><aside className="self-start rounded-xl border border-stone-200 bg-sand p-6 sm:p-8"><p className="eyebrow">Renta desde</p><p className="mt-3 text-4xl font-bold tracking-tight">{property.price}</p><dl className="mt-7 divide-y divide-stone-300">{specs.map(([label,value])=><div className="flex items-center justify-between gap-3 py-3" key={label}><dt className="text-muted">{label}</dt><dd className="font-semibold text-right">{value}</dd></div>)}</dl><p className="mt-5 text-sm leading-relaxed text-muted">Precio y características publicados como referencia. Confirma disponibilidad y condiciones directamente.</p><a href={whatsapp('Hola, me interesa el local en segundo piso. ¿Está disponible?')} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6 w-full"><MessageCircle size={18}/> Consultar disponibilidad</a><a href={'tel:'+site.tel} className="btn btn-outline mt-3 w-full"><Phone size={18}/> Llamar</a></aside></section></>;
+}

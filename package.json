@@ -1,0 +1,27 @@
+{
+  "name": "locales-palmitas",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/legacy-routes.mjs",
+    "preview": "npx serve out",
+    "deploy": "npm run build && cp public/CNAME out/CNAME && touch out/.nojekyll && find out -type f -name \".DS_Store\" -delete && gh-pages -d out -b gh-pages --dotfiles && gh workflow run pages-recovery.yml --repo okvianey/localespalmitas --ref main -f site_branch=gh-pages"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "gh-pages": "^6.3.0",
+    "postcss": "^8.5.0",
+    "serve": "^14.2.4",
+    "tailwindcss": "^4.1.0"
+  }
+}
