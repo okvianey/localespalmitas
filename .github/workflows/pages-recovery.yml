@@ -1,0 +1,48 @@
+name: Locales Palmitas Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_branch:
+        description: "Version del sitio a publicar"
+        required: true
+        default: backup-pre-next
+        type: choice
+        options:
+          - backup-pre-next
+          - gh-pages
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: locales-palmitas-recovery
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout static files
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.site_branch }}
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
